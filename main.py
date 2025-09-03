@@ -66,7 +66,7 @@ async def handle_query(data: QueryRequest):
     """Process a question and generate a response using the TDS knowledge base"""
     start_time = time.time()
     try:
-        if not os.environ.get("AIPROXY_TOKEN"):
+        if not os.environ.get("OPENAI_API_KEY"):
             logger.error("🔑 API token missing. Please check environment configuration.")
             raise HTTPException(
                 status_code=503,
@@ -118,12 +118,12 @@ async def health_check():
     }
 
 # Development server configuration
-# if __name__ == "__main__":
-#     import uvicorn
-#     logger.info("🚀 Starting development server...")
-#     uvicorn.run(
-#         app, 
-#         host="0.0.0.0", 
-#         port=8000,
-#         log_level="info"
-#     )
+if __name__ == "__main__":
+    import uvicorn
+    logger.info("🚀 Starting development server...")
+    uvicorn.run(
+        app, 
+        host="0.0.0.0", 
+        port=8000,
+        log_level="info"
+    )

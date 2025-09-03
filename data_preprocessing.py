@@ -97,8 +97,7 @@ def chunk_data(tds_data, discourse_data):
 def embed_text(docs):
     embedding_model = OpenAIEmbeddings(
         model="text-embedding-3-small",
-        api_key=os.getenv("AIPROXY_TOKEN"),
-        base_url="https://aiproxy.sanand.workers.dev/openai/v1"
+        api_key=os.getenv("OPENAI_API_KEY")
     )
     return FAISS.from_documents(docs, embedding_model)
 

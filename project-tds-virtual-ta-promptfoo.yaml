@@ -6,7 +6,7 @@ description: "TDS Virtual TA Project Sample (but not the actual evaluation) Ques
 providers:
   - id: https
     config:
-      url: http://0.0.0.0:8000/ # Replace this with your API endpoint
+      url: https://tds-virtual-ta-jr64.onrender.com # Replace this with your API endpoint
       method: POST
       headers:
         Content-Type: application/json
