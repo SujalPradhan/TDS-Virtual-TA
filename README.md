@@ -39,9 +39,8 @@ This project is a Virtual Teaching Assistant (TA) for the "Tools for Data Scienc
    ```
 
 ## Deployment
-- The project is ready for deployment on [Render.com](https://render.com/) using the provided `render.yaml`.
 - The API will be available at the deployed endpoint.
-
+  https://tds-virtual-ta-jr64.onrender.com
 ## Notes
 - Chromium user data and settings are stored in `playwright_user_data/` and should not be modified directly.
 - All scraping scripts require manual login for authentication on first run.
