@@ -41,6 +41,54 @@ This project is a Virtual Teaching Assistant (TA) for the "Tools for Data Scienc
 ## Deployment
 - The API will be available at the deployed endpoint.
   https://tds-virtual-ta-jr64.onrender.com
+
+## API Usage
+
+### POST `/query`
+Ask questions about the TDS course and receive AI-powered answers with relevant references.
+
+**Request Body:**
+```json
+{
+  "question": "What is the difference between supervised and unsupervised learning?",
+  "image": null
+}
+```
+
+**Response:**
+```json
+{
+  "answer": "Supervised learning uses labeled training data where the correct output is known, allowing the model to learn the mapping between inputs and outputs. Examples include classification and regression tasks. Unsupervised learning works with unlabeled data to find patterns, structures, or relationships within the data itself, such as clustering and dimensionality reduction.",
+  "links": [
+    {
+      "url": "https://tds.example.com/week3/machine-learning",
+      "text": "Machine Learning Fundamentals - Week 3"
+    }
+  ]
+}
+```
+
+**Example using cURL:**
+```bash
+curl -X POST "https://tds-virtual-ta-jr64.onrender.com/query" \
+  -H "Content-Type: application/json" \
+  -d '{"question": "What is the difference between supervised and unsupervised learning?"}'
+```
+
+**Example using Python:**
+```python
+import requests
+
+response = requests.post(
+    "https://tds-virtual-ta-jr64.onrender.com/query",
+    json={"question": "What is the difference between supervised and unsupervised learning?"}
+)
+
+data = response.json()
+print(f"Answer: {data['answer']}")
+print(f"References: {data['links']}")
+```
+
 ## Notes
 - Chromium user data and settings are stored in `playwright_user_data/` and should not be modified directly.
 - All scraping scripts require manual login for authentication on first run.
