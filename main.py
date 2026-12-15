@@ -6,7 +6,8 @@ from fastapi import FastAPI, Request, HTTPException
 from fastapi.middleware.cors import CORSMiddleware  
 from pydantic import BaseModel, Field
 from typing import List, Optional, Dict, Any
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, FileResponse
+from pathlib import Path
 import logging
 import time
 import traceback
@@ -42,8 +43,8 @@ app = FastAPI(
 # Configure Cross-Origin Resource Sharing
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  
-    allow_credentials=True,
+    allow_origins=["*"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -95,11 +96,13 @@ async def handle_query(data: QueryRequest):
         
         return JSONResponse(
             status_code=500,
-            content={
-                "error": str(error), 
-                "details": error_details.split("\n")
-            }
+            content={"error": "Something went wrong while answering. Please try again."}
         )
+
+# Chat page for people who open the site in a browser
+@app.get("/", include_in_schema=False)
+async def chat_page():
+    return FileResponse(Path(__file__).parent / "static" / "index.html")
 
 # For backward compatibility - old route that also returns in the exact format
 @app.post("/", response_model=ExactResponseFormat)
@@ -114,7 +117,7 @@ async def health_check():
     return {
         "status": "healthy",
         "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
-        "api_token_configured": bool(os.environ.get("AIPROXY_TOKEN"))
+        "api_token_configured": bool(os.environ.get("OPENAI_API_KEY"))
     }
 
 # Development server configuration

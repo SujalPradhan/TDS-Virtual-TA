@@ -64,3 +64,7 @@ node_modules/
 .DS_Store
 Thumbs.db
 
+
+# Browser login state used by scrape.py (never commit)
+auth.json
+playwright_user_data/

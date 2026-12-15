@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TDS Virtual TA</title>
+<style>
+  :root { --bg:#fafaf9; --fg:#1c1917; --muted:#78716c; --line:#e7e5e4; --accent:#0f766e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0c0a09; --fg:#f5f5f4; --muted:#a8a29e; --line:#292524; --accent:#2dd4bf; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.55 system-ui, sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width:720px; margin:0 auto; padding:48px 20px 120px; }
+  h1 { font-size:1.6rem; margin:0 0 4px; }
+  p.lead { color:var(--muted); margin:0 0 28px; }
+  .msg { border-top:1px solid var(--line); padding:16px 0; white-space:pre-wrap; }
+  .msg.q { font-weight:600; }
+  .msg ul { margin:8px 0 0; padding-left:18px; font-size:.9rem; }
+  .msg a { color:var(--accent); }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+  .chips button { border:1px solid var(--line); background:transparent; color:var(--fg); border-radius:999px; padding:6px 12px; cursor:pointer; font:inherit; font-size:.9rem; }
+  form { position:fixed; left:0; right:0; bottom:0; background:var(--bg); border-top:1px solid var(--line); }
+  form div { max-width:720px; margin:0 auto; padding:14px 20px; display:flex; gap:8px; }
+  input { flex:1; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:transparent; color:var(--fg); font:inherit; }
+  button.send { padding:0 18px; border:0; border-radius:10px; background:var(--accent); color:#fff; font:inherit; cursor:pointer; }
+  .muted { color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>TDS Virtual TA</h1>
+  <p class="lead">Ask about the Tools in Data Science course at IIT Madras. Answers come from the course pages and the student forum, with links to the sources.</p>
+  <div class="chips" id="chips"></div>
+  <div id="log"></div>
+</main>
+<form id="f"><div>
+  <input id="q" placeholder="Ask a question about TDS" autocomplete="off" required>
+  <button class="send">Ask</button>
+</div></form>
+<script>
+const examples = [
+  "Should I use gpt-4o-mini or gpt-3.5-turbo for the assignment?",
+  "How do I submit Project 1?",
+  "Which Python version does the course use?"
+];
+const $ = (s) => document.querySelector(s);
+const log = $("#log");
+examples.forEach((t) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = t;
+  b.onclick = () => { $("#q").value = t; ask(t); };
+  $("#chips").append(b);
+});
+function add(cls, text) {
+  const d = document.createElement("div");
+  d.className = "msg " + cls; d.textContent = text;
+  log.append(d); d.scrollIntoView({ behavior: "smooth" });
+  return d;
+}
+async function ask(q) {
+  add("q", q);
+  const a = add("a muted", "Thinking… the first answer can take up to a minute while the server wakes up.");
+  try {
+    const r = await fetch("/query", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q }) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || j.detail || r.statusText);
+    a.classList.remove("muted"); a.textContent = j.answer;
+    if (j.links && j.links.length) {
+      const ul = document.createElement("ul");
+      j.links.forEach((l) => {
+        const li = document.createElement("li"), link = document.createElement("a");
+        link.href = l.url; link.target = "_blank"; link.rel = "noopener";
+        link.textContent = (l.text || l.url).slice(0, 120);
+        li.append(link); ul.append(li);
+      });
+      a.append(ul);
+    }
+  } catch (e) {
+    a.textContent = "Couldn't get an answer: " + e.message;
+  }
+}
+$("#f").onsubmit = (e) => { e.preventDefault(); const q = $("#q").value.trim(); if (q) { $("#q").value = ""; ask(q); } };
+</script>
+</body>
+</html>
