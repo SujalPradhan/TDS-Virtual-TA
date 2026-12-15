@@ -23,11 +23,11 @@ defaultTest:
     provider:
       id: https
       config:
-        url: https://aiproxy.sanand.workers.dev/openai/v1/chat/completions
+        url: https://aipipe.org/openai/v1/chat/completions
         method: POST
         headers:
           Content-Type: application/json
-          Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6IjIzZjIwMDQ3NTlAZHMuc3R1ZHkuaWl0bS5hYy5pbiJ9.u1s1MCA9VSHZQ12MP_2yzbkSk6-UpFBNgF7Y6QjgQIM
+          Authorization: Bearer {{env.AIPIPE_TOKEN}}
   # Replace with your token
         body: |
           {

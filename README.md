@@ -29,11 +29,12 @@ This project is a Virtual Teaching Assistant (TA) for the "Tools for Data Scienc
    pip install -r requirements.txt
    ```
 3. **Set up environment variables**:
-   - Create a `.env` file or set `AIPROXY_TOKEN` in your environment for API access.
+   - Create a `.env` file with `OPENAI_API_KEY`. To use AI Pipe instead of OpenAI, also set `OPENAI_BASE_URL=https://aipipe.org/openai/v1` and put your AI Pipe token in `OPENAI_API_KEY`.
+   - `scrape.py` keeps your forum login in `auth.json` and `playwright_user_data/`. Both are git-ignored; never commit them.
 4. **Run data collection scripts**:
    - Scrape course content: `python scrape_tds.py`
    - Scrape forum posts: `python scrape.py`
-5. **Start the API server**:
+5. **Start the API server** (then open http://localhost:8000 for the chat page):
    ```bash
    uvicorn main:app --reload
    ```
